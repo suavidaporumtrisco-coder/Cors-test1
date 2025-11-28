@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test CORS</title>
+</head>
+<body style="background:black;color:white;font-family:Arial">
+
+<h2>CORS Test</h2>
+
+<button onclick="test()">Run Test</button>
+
+<pre id="output"></pre>
+
+<script>
+async function test() {
+  const out = document.getElementById("output");
+  out.textContent = "Testing...";
+
+  try {
+    const response = await fetch("https://account-qa.mongodb.com", {
+      method: "GET",
+      credentials: "include"
+    });
+
+    out.textContent = "SUCCESS:\n" + await response.text();
+  } catch (err) {
+    out.textContent = "ERROR:\n" + err;
+  }
+}
+</script>
+
+</body>
+</html>
